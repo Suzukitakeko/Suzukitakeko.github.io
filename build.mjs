@@ -122,9 +122,10 @@ function render() {
   }).join('');
 
   const month = ym => `<time datetime="${escape(ym)}">${escape(ym.replace('-', '.'))}</time>`;
-  const educationList = `<ul class="positions education">${education.map(item => `
+  const educationList = `<ul class="education">${education.map(item => `
     <li>
       <div class="period">${month(item.start)} – ${month(item.end)}${item.expected ? ' <em>(expected)</em>' : ''}</div>
+      ${item.emblem ? `<span class="emblem"><img src="${escape(item.emblem)}" alt=""></span>` : ''}
       <div class="school">
         <strong>${escape(item.school)}</strong>${item.abbreviation ? ' (' + escape(item.abbreviation) + ')' : ''}
         ${item.degree ? `<span class="degree">${escape(item.degree)}</span>` : ''}

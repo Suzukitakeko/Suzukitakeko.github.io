@@ -94,12 +94,14 @@ export const education = [
   {
     school: 'Fudan University',
     abbreviation: 'FDU',
+    emblem: 'assets/education/fudan.png',
     degree: 'Master’s degree',
     start: '2025-09', end: '2028-06', expected: true
   },
   {
     school: 'Harbin Institute of Technology',
     abbreviation: 'HIT',
+    emblem: 'assets/education/hit.png',
     degree: 'Bachelor’s degree',
     start: '2021-09', end: '2025-06'
   }

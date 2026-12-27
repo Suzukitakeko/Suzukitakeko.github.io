@@ -233,17 +233,38 @@ main section + section { margin-top: 41px; }
 .positions h3 { font-size: 1rem; }
 .positions h3 span { font-weight: 470; }
 .positions p { font-size: .935rem; margin-top: 4px; }
-.positions.education { gap: 14px; margin-top: 18px; }
-.education li { text-wrap: balance; }
-@media (min-width: 706px) {
-  .positions.education li { grid-template-columns: 15.5em 1fr; }
+.education {
+  --seal: 50px;
+  container-type: inline-size;
+  display: grid; gap: 18px; margin-top: 20px;
+}
+.education li {
+  display: grid; grid-template-columns: 13.5rem calc(1.16 * var(--seal)) 1fr;
+  align-items: center; column-gap: 22px; break-inside: avoid;
 }
 .education .period { font-variant-numeric: tabular-nums; }
-.education .school { container-type: inline-size; }
-.education .degree { display: block; color: var(--muted); font-size: .95em; }
-@container (min-width: 27em) {
-  .education .degree { display: inline; }
-  .education .degree::before { content: "· "; }
+.education .school { grid-column: -2; text-wrap: balance; }
+.education .degree { display: block; color: var(--muted); font-size: .92em; }
+.emblem {
+  width: 100%; aspect-ratio: 1; justify-self: center;
+  border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #fff;
+}
+.emblem img { width: 100%; height: 100%; object-fit: contain; }
+/* The blue seal occupies the top-left 738 px square on Fudan's 2267 px wide sheet. */
+.emblem:has([src$="/fudan.png"]) {
+  width: var(--seal); overflow: hidden;
+  box-shadow: 0 0 0 calc(3px + .08 * var(--seal)) #fff;
+}
+.emblem img[src$="/fudan.png"] { max-width: none; width: calc(100% * 2267 / 738); height: auto; }
+@container (max-width: 38rem) {
+  .education li { grid-template-columns: calc(1.16 * var(--seal)) 1fr; column-gap: 17px; }
+  .education .emblem { grid-column: 1; grid-row: 1 / 3; }
+  .education .period { grid-column: 2; font-size: .84rem; }
+  .education .school { font-size: .95em; }
+}
+@container (max-width: 19rem) {
+  .education li { column-gap: 12px; }
+  .education .period { font-size: .78rem; }
 }
 .service-list { gap: 12px; font-size: .98rem; }
 .service-list dt { font-weight: 570; color: var(--ink); }
@@ -295,6 +316,7 @@ dialog .citation-note:not(:empty) { margin-top: 10px; color: var(--muted); font-
 .resume > h3 { border-bottom: 1px solid var(--rule); padding-bottom: 6px; margin: 20px 0 13px; }
 .resume .positions, .resume .service-list { margin-top: 0; gap: 9px; font-size: inherit; }
 .resume .positions :is(p, h3) { font-size: inherit; margin: 0; }
+.resume .education { margin: 0; gap: 8px; }
 .resume ol { list-style: decimal; padding-left: 20px; }
 .resume .projects { margin: 0; gap: 3px; }
 .resume .projects .icon { display: none; }
@@ -456,6 +478,7 @@ html:not(.js) .abstract[hidden] { display: block; }
   #cv::backdrop { background: transparent; }
   .resume { font-size: 10pt; line-height: 1.45; }
   .resume .period { font-size: 9pt; }
+  .education { --seal: 9mm; }
   .resume .positions li, .resume .service-list > div { grid-template-columns: 31% 1fr; }
   .resume h3, .heading { break-after: avoid; }
   .resume li { break-inside: avoid; }

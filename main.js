@@ -86,7 +86,7 @@ document.querySelectorAll('.expand').forEach(button => {
 // Links from news can point directly at papers outside the selected list.
 function revealPaper(hash) {
   const paper = byId(hash.slice(1));
-  if (!paper?.classList.contains('extra') || paper.parentElement.classList.contains('show-all')) return;
+  if (!paper?.classList.contains('extra') || byId('papers').classList.contains('show-all')) return;
   toggleList(document.querySelector('[aria-controls="papers"]'), true);
 }
 document.querySelectorAll('a[href^="#"]').forEach(link => {
@@ -163,4 +163,37 @@ copyButton.addEventListener('click', async () => {
     window.getSelection().selectAllChildren(reference);
     copyLabel.textContent = copyButton.dataset.error;
   }
+});
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return ok;
+  }
+}
+
+document.querySelectorAll('[data-copy-email]').forEach(link => {
+  const label = link.querySelector('span');
+  const original = label.textContent;
+  let resetTimer;
+  link.addEventListener('click', async event => {
+    event.preventDefault();
+    if (await copyText(link.dataset.copyEmail)) {
+      label.textContent = link.dataset.done;
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => { label.textContent = original; }, 1800);
+    } else {
+      location.href = link.href;
+    }
+  });
 });

@@ -96,12 +96,12 @@ Education 中的蓝色校徽取自[复旦大学标识下载页](https://www.fuda
 | 开源贡献 | [Daily-Omni 合并记录](https://github.com/Lliar-liar/Daily-Omni/pull/3) |
 | 动态日期 | [AAAI 2027 录用通知日程](https://aaai.org/conference/aaai/aaai-27/) 和 [EMNLP 2026 主会论文集出版记录](https://aclanthology.org/2026.emnlp-main.604/) |
 
-论文列表默认采用纯文字排版。三张备用配图保存在本地，页面不会加载，来源和授权见下表。
+已发表论文配图取自各论文官方矢量图（`Under Review` 论文保持纯文字排版），来源和授权见下表。
 
 | 图片 | 来源 | 授权文本 |
 | --- | --- | --- |
-| `omnikey.jpg` | [OmniKey Contributors, 2026](https://github.com/Suzukitakeko/OmniKey/blob/main/assets/demo_act3_flow.jpg) | [MIT](assets/papers/omnikey-LICENSE.txt) |
-| `quantwams.png` | [Jiacheng Zhou 等，QuantWAMs](https://github.com/Bit1Zhou/QuantWAMs/blob/main/assets/pipeline.png) | [Apache 2.0](assets/papers/quantwams-LICENSE.txt) |
-| `aware.png` | [Juncheng Liao 等，AWARe](https://github.com/kaln27/AWARe/blob/main/assets/Method.png) | [CC BY 4.0](assets/papers/aware-LICENSE.txt) |
+| `omnikey-radar.png` | OmniKey (AAAI 2027 Camera-Ready) | [MIT](assets/papers/omnikey-LICENSE.txt) |
+| `quantwams-locality.png` | [Jiacheng Zhou 等，QuantWAMs](https://arxiv.org/abs/2607.28405) | [Apache 2.0](assets/papers/quantwams-LICENSE.txt) |
+| `aware-saliency.png` | [Juncheng Liao 等，AWARe](https://arxiv.org/abs/2608.11758) | [CC BY 4.0](assets/papers/aware-LICENSE.txt) |
 
-版式参考 [Minimal Mistakes](https://mademistakes.com/work/jekyll-themes/minimal-mistakes/) 与 [Xuyang Liu 的学术主页](https://xuyang-liu16.github.io/)。本地字体来自 Fontsource 的 [Inter](assets/fonts/inter-LICENSE.txt) 与 [Source Serif 4](assets/fonts/source-serif-4-LICENSE.txt)。
+版式参考 [Minimal Mistakes](https://mademistakes.com/work/jekyll-themes/minimal-mistakes/) 与 [Xuyang Liu 的学术主页](https://xuyang-liu16.github.io/)。本地字体来自 [Inter](assets/fonts/inter-LICENSE.txt)、[Source Serif 4](assets/fonts/source-serif-4-LICENSE.txt) 与 [Spectral](assets/fonts/spectral-LICENSE.txt)。

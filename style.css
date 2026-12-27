@@ -12,6 +12,13 @@
   src: url("assets/fonts/source-serif-4.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: Spectral;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/spectral-700.woff2") format("woff2");
+}
+
 :root {
   color-scheme: light;
   --background: #fff;
@@ -95,7 +102,11 @@ h3 { color: var(--ink); line-height: 1.43; font-size: 1.08rem; letter-spacing: -
 }
 .bar, .brand, nav, .tools { display: flex; align-items: center; }
 .bar { min-height: var(--bar-height); color: var(--ink); }
-.brand { margin-right: auto; gap: 11px; font-size: 1.55rem; letter-spacing: -0.035em; white-space: nowrap; }
+.brand {
+  margin-right: auto; gap: 11px;
+  font-family: Spectral, var(--serif); font-weight: 700;
+  font-size: 1.62rem; letter-spacing: -0.015em; white-space: nowrap;
+}
 .brand img { width: 45px; }
 nav { gap: clamp(23px, 2.8vw, 42px); align-self: stretch; }
 nav a {
@@ -135,7 +146,7 @@ nav a[aria-current]::after { transform: scaleX(1); }
 }
 .portrait img { position: absolute; left: 50%; top: 50%; width: 100%; max-width: none; transform: translate(-50%, -50%); }
 .portrait img:not([style]) { height: 100%; object-fit: cover; }
-.profile h1 { font-size: 1.89rem; margin-bottom: 8px; }
+.profile h1 { font-size: 1.56rem; margin-bottom: 8px; }
 .role { font-size: 1.035rem; font-weight: 515; color: var(--ink); line-height: 1.5; }
 .institution { font-size: .93rem; margin-top: 5px; line-height: 1.58; }
 .location {
@@ -155,6 +166,7 @@ nav a[aria-current]::after { transform: scaleX(1); }
 }
 .contacts .icon { color: var(--ink); width: 19px; height: 19px; }
 .contacts .icon-scholar { width: 21px; height: 21px; margin-left: -1px; margin-right: -1px; }
+.contacts .icon-x { width: 16.5px; height: 16.5px; margin-left: 1.25px; margin-right: 1.25px; }
 .contacts > :hover, .contacts > :hover .icon { color: var(--link); }
 
 /* Introduction and news */
@@ -165,6 +177,15 @@ main section + section { margin-top: 41px; }
 .intro h2 { font-size: 2.08rem; margin-bottom: 15px; }
 .intro p { text-wrap: pretty; }
 .intro p + p { margin-top: 13px; }
+.credo {
+  margin: 18px 0; padding: 3px 0 3px 19px;
+  border-left: 2px solid var(--dot);
+  font-family: var(--serif); font-size: 1.02rem; line-height: 1.66;
+  letter-spacing: -.004em; color: var(--body);
+}
+.credo p { margin: 0; }
+.credo p + p { margin-top: 8px; }
+.closing { margin-top: 14px; }
 .campus {
   width: 39%; margin-right: -1.4%; flex: none;
   mix-blend-mode: multiply;
@@ -181,7 +202,7 @@ main section + section { margin-top: 41px; }
 .text-action .icon { width: 17px; height: 17px; }
 .text-action .icon-down { transition: transform 180ms; }
 .text-action[aria-expanded="true"] .icon-down { transform: rotate(180deg); }
-.js :not(.show-all) > .extra { display: none; }
+.js :not(.show-all) > .extra, .js #papers:not(.show-all) .extra { display: none; }
 .timeline { margin-top: 18px; display: grid; row-gap: 12px; }
 .timeline li > div { text-wrap: balance; }
 .timeline strong { white-space: nowrap; }
@@ -198,6 +219,13 @@ main section + section { margin-top: 41px; }
 .timeline time { font-size: .9rem; font-weight: 510; white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* Research and academic activities */
+.pub-group { margin-top: 20px; }
+.pub-group + .pub-group { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.pub-group-title {
+  font-size: .78rem; font-weight: 630; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted);
+}
+.pub-group > .paper:first-of-type { padding-top: 14px; }
 .paper { padding-top: 24px; }
 .paper + .paper { margin-top: 24px; border-top: 1px solid var(--rule); }
 .illustrated { display: grid; grid-template-columns: 26.8% 1fr; gap: 0 25px; }
@@ -206,7 +234,8 @@ main section + section { margin-top: 41px; }
   cursor: zoom-in; background: var(--tint); margin-top: 2px;
 }
 .paper-figure img { width: 100%; object-fit: contain; aspect-ratio: 16 / 9; background: white; }
-.paper-figure::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgb(21 46 75 / 6%); border-radius: inherit; }
+.paper-figure::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgb(21 46 75 / 9%); border-radius: inherit; }
+[data-theme="dark"] .paper-figure::after { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%); }
 .paper-figure .icon {
   position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px;
   padding: 6px; color: white; border-radius: 50%; background: rgb(9 31 54 / 70%);
@@ -219,8 +248,24 @@ main section + section { margin-top: 41px; }
 .authors { font-size: .94rem; margin-top: 6px; line-height: 1.5; }
 .authors sup, .resume sup { font-size: .8em; line-height: 0; margin-left: 1px; }
 .contribution-note { display: block; color: var(--muted); font-size: .85em; margin-top: 3px; }
-.venue { font-size: .9rem; margin: 4px 0; }
-.venue strong { font-weight: 610; color: var(--link); }
+.venue { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: .86rem; margin: 7px 0 6px; }
+.venue:last-child { margin-bottom: 0; }
+.venue-badge {
+  display: inline-flex; align-items: center;
+  padding: 2px 9px; border-radius: 5px;
+  background: var(--tint); color: var(--link);
+  border: 1px solid color-mix(in srgb, var(--link) 14%, transparent);
+  font-size: .81rem; font-weight: 610; line-height: 1.45;
+  letter-spacing: -.005em;
+}
+.venue-note { color: var(--muted); font-size: .85rem; }
+.paper.under-review .venue-badge {
+  background: color-mix(in srgb, var(--rule) 50%, transparent);
+  border-color: color-mix(in srgb, var(--rule) 90%, transparent);
+  color: var(--muted); font-weight: 560;
+}
+.paper-summary { font-size: .925rem; line-height: 1.55; color: var(--body); margin: 6px 0 6px; text-wrap: pretty; }
+.paper-summary:last-child { margin-bottom: 0; }
 .paper-links { display: flex; column-gap: 21px; flex-wrap: wrap; align-items: center; }
 .paper-links > * { display: inline-flex; align-items: center; gap: 6px; color: var(--link); font-size: .88rem; font-weight: 510; min-height: 28px; }
 .paper-links .icon { width: 16px; height: 16px; }
@@ -300,7 +345,7 @@ dialog::backdrop { background: rgb(8 19 35 / 48%); }
 .dialog-controls { justify-content: flex-end; margin-bottom: 4px; }
 #figure { width: min(950px, 94vw); }
 #figure h2 { font: 620 1.07rem/1.45 Inter, sans-serif; letter-spacing: -.012em; }
-#figure img { width: 100%; object-fit: contain; max-height: 62dvh; border-radius: 5px; }
+#figure img { width: 100%; object-fit: contain; max-height: 62dvh; border-radius: 5px; background: white; }
 #citation pre {
   padding: 20px; background: var(--tint); border-radius: 6px;
   white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink);
@@ -317,6 +362,8 @@ dialog .citation-note:not(:empty) { margin-top: 10px; color: var(--muted); font-
 #cv { width: min(850px, 94vw); padding: 18px 32px 36px; }
 .resume { font-size: .91rem; }
 .resume h2 { margin-bottom: 10px; }
+.resume-links { margin-top: 3px; font-size: .875rem; color: var(--muted); }
+.resume-links a { font-weight: 500; }
 .resume > h3 { border-bottom: 1px solid var(--rule); padding-bottom: 6px; margin: 20px 0 13px; }
 .resume .positions, .resume .service-list { margin-top: 0; gap: 9px; font-size: inherit; }
 .resume .positions :is(p, h3) { font-size: inherit; margin: 0; }
@@ -335,6 +382,7 @@ html:not(.js) .abstract[hidden] { display: block; }
   .layout { grid-template-columns: 211px minmax(0, 1fr); column-gap: 4.5vw; }
   .campus { width: 36%; }
   .portrait { width: 172px; }
+  .profile h1 { font-size: 1.46rem; }
   .intro { font-size: 1rem; }
   .intro h2 { font-size: 1.975rem; }
   h2 { font-size: 1.82rem; }
@@ -401,8 +449,8 @@ html:not(.js) .abstract[hidden] { display: block; }
   .profile { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 14px; }
   .identity { gap: 23px; }
   .portrait { width: 124px; }
-  .contacts { padding: 0; border: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .contacts > * { min-height: 40px; font-size: .84rem; gap: 7px; }
+  .contacts { padding: 0; border: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; }
+  .contacts > * { min-height: 38px; font-size: .83rem; gap: 6px; white-space: nowrap; }
   .intro { font-size: .99rem; }
   .campus { width: 33%; }
   .timeline li { grid-template-columns: 1fr; }
@@ -427,13 +475,16 @@ html:not(.js) .abstract[hidden] { display: block; }
   .institution, .location { font-size: .825rem; }
   .location { gap: 4px; }
   .location .icon { width: 14px; }
-  .contacts > * { display: grid; justify-items: center; text-align: center; font-size: .74rem; line-height: 1.2; gap: 4px; min-width: 44px; }
-  .contacts .icon { width: 18px; height: 18px; }
+  .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); gap: 6px 4px; align-items: start; }
+  .contacts > * { display: grid; justify-items: center; text-align: center; font-size: .72rem; line-height: 1.2; gap: 5px; min-width: 0; white-space: normal; }
+  .contacts .icon { width: 18px; height: 18px; margin: 0; }
+  .contacts .icon-x { width: 15.5px; height: 15.5px; margin: 1.25px 0; }
   .layout { row-gap: 24px; }
   #bio { flex-direction: column; }
   .intro h2, h2 { font-size: 1.6rem; }
   .intro { font-size: .972rem; }
   .intro p + p { margin-top: 10px; }
+  .credo { font-size: .97rem; padding-left: 15px; margin: 14px 0; }
   .campus { margin: 18px auto 0; width: min(74%, 260px); }
   .text-action { font-size: .835rem; gap: 3px; }
   .heading { padding-bottom: 7px; }
@@ -452,7 +503,8 @@ html:not(.js) .abstract[hidden] { display: block; }
   .brand { font-size: 1.12rem; }
   .brand img { width: 29px; }
   .tools { gap: 1px; }
-  .contacts > * { font-size: .67rem; }
+  .contacts { grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); }
+  .contacts > * { font-size: .66rem; }
   .institution, .location { font-size: .76rem; }
   h2 { font-size: 1.36rem; }
   .text-action { font-size: .78rem; }
@@ -484,6 +536,6 @@ html:not(.js) .abstract[hidden] { display: block; }
   .resume .period { font-size: 9pt; }
   .education { --seal: 9mm; }
   .resume .positions li, .resume .service-list > div { grid-template-columns: 31% 1fr; }
-  .resume h3, .heading { break-after: avoid; }
+  .resume h3, .heading, .pub-group-title { break-after: avoid; }
   .resume li { break-inside: avoid; }
 }

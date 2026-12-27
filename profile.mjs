@@ -15,7 +15,7 @@ export const profile = {
   github: 'https://github.com/Suzukitakeko',
   x: 'https://x.com/Jack1Lv',
   orcid: '',
-  siteUrl: '', // 上线后可填入正式域名（如 https://suzukitakeko.github.io/），自动生成绝对 og:image 与 canonical。
+  siteUrl: 'https://suzukitakeko.github.io/',
   cv: '', // 填入 PDF 路径或网址可替代自动排版的简历。
   bio: [
     'I’m **Jinfan (Julian) Lv**, a researcher at [Fudan University](https://www.fudan.edu.cn/en/) in Shanghai working on **Efficient AI**.',

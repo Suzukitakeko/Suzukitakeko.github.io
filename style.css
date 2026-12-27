@@ -239,11 +239,15 @@ main section + section { margin-top: 41px; }
   display: grid; gap: 18px; margin-top: 20px;
 }
 .education li {
-  display: grid; grid-template-columns: 13.5rem calc(1.16 * var(--seal)) 1fr;
+  display: grid; grid-template-columns: calc(1.16 * var(--seal)) minmax(0, 1fr) auto;
   align-items: center; column-gap: 22px; break-inside: avoid;
 }
-.education .period { font-variant-numeric: tabular-nums; }
-.education .school { grid-column: -2; text-wrap: balance; }
+.education .period {
+  text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums;
+  line-height: 1.8; min-height: 2lh;
+}
+.education .period em { display: block; }
+.education .school { grid-column: 2; text-wrap: balance; }
 .education .degree { display: block; color: var(--muted); font-size: .92em; }
 .emblem {
   width: 100%; aspect-ratio: 1; justify-self: center;
@@ -257,14 +261,14 @@ main section + section { margin-top: 41px; }
 }
 .emblem img[src$="/fudan.png"] { max-width: none; width: calc(100% * 2267 / 738); height: auto; }
 @container (max-width: 38rem) {
-  .education li { grid-template-columns: calc(1.16 * var(--seal)) 1fr; column-gap: 17px; }
-  .education .emblem { grid-column: 1; grid-row: 1 / 3; }
-  .education .period { grid-column: 2; font-size: .84rem; }
+  .education li { column-gap: 16px; }
+  .education .period { font-size: .84rem; }
   .education .school { font-size: .95em; }
 }
-@container (max-width: 19rem) {
+@container (max-width: 25rem) {
   .education li { column-gap: 12px; }
-  .education .period { font-size: .78rem; }
+  .education .period { font-size: .8rem; }
+  .education .period time:first-child { display: block; }
 }
 .service-list { gap: 12px; font-size: .98rem; }
 .service-list dt { font-weight: 570; color: var(--ink); }

@@ -146,7 +146,7 @@ export const publications = [
     id: 'infofunnel',
     selected: true,
     status: 'under-review',
-    title: 'From Diffusion to Lock-In: Disentangling Cross-Pass Attention Dynamics for Topology-Adaptive Looped VLM Compression',
+    title: 'InfoFunnel: When Does Progressive Visual Token Pruning Pay Off in Looped Vision-Language Models?',
     authorNote: 'First Author',
     venue: 'Under Review',
     summary: 'Analyzes cross-pass attention dynamics in looped vision-language models to guide training-free visual token compression.'

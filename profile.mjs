@@ -137,7 +137,7 @@ export const publications = [
     id: 'loopcontrol',
     selected: true,
     status: 'under-review',
-    title: 'When the Loop Count Changes: Unlearning and Editing in Recurrent-Depth Language Models',
+    title: 'When the Loop Count Changes: Unlearning and Editing in Loop Language Models',
     authorNote: 'First Author',
     venue: 'Under Review',
     summary: 'Investigates depth-shift failures in unlearning and factual editing for recurrent-depth language models and how to stabilize them.'
